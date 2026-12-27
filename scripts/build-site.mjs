@@ -21,6 +21,33 @@ export function render(tpl, manifest, siteUrl = '', assets = { css: '/assets/css
   return html;
 }
 
+// Resumen en texto para asistentes de IA (llms.txt). Solo hechos ya publicados en site/index.html.
+export function llms(siteUrl) {
+  return `# Midea Diseño Creativo
+
+> Taller de diseño creativo en Ambato, Ecuador: regalos personalizados en madera MDF con grabado láser. También se le conoce en Facebook como Mi Idea.
+
+## Qué hace
+- Mini nacimientos en cajitas sorpresa, personalizados con nombres
+- Retratos en madera grabada
+- Cajas de regalo: corbata, para vino con mensaje y cajas "Papá" para botella
+- Renos de MDF, tarjetas grabadas, cubos de fotos, portallaves y marcos
+- Regalos corporativos y familiares, y piezas diseñadas a pedido
+
+Cada pieza se personaliza con el cliente antes de cortarla y grabarla con láser.
+
+## Cómo pedir
+- Todo se coordina por WhatsApp: +593 987 738 663
+- Precio, medidas y entrega se consultan por WhatsApp
+
+## Quién lo hace
+- Isabel Villena, Ingeniera en Diseño Industrial (PUCESA)
+
+## Página
+- [Catálogo y portafolio](${siteUrl}/)
+`;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const siteUrl = (process.env.SITE_URL || '').replace(/\/+$/, '');
   const pub = path.join(ROOT, 'public');
@@ -40,5 +67,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const sm = path.join(pub, 'sitemap.xml');
   if (siteUrl) fs.writeFileSync(sm, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${siteUrl}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`);
   else if (fs.existsSync(sm)) fs.rmSync(sm);
+  const lt = path.join(pub, 'llms.txt');
+  if (siteUrl) fs.writeFileSync(lt, llms(siteUrl));
+  else if (fs.existsSync(lt)) fs.rmSync(lt);
   console.log(`site: public/index.html (${(html.length / 1024).toFixed(0)} KB)${siteUrl ? ' SITE_URL=' + siteUrl : ' sin SITE_URL (canonical/sitemap omitidos)'}`);
 }

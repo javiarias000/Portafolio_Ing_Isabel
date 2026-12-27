@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { render } from './build-site.mjs';
+import { render, llms } from './build-site.mjs';
 const root = new URL('../', import.meta.url);
 const tpl = fs.readFileSync(new URL('site/index.html', root), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(new URL('public/assets/img/manifest.json', root), 'utf8'));
@@ -36,3 +36,4 @@ test('sin secretos ni token de Meta en el repo publicado', () => {
 test('el HTML no usa estilos ni scripts en línea (compatible con CSP script-src self)', () => {
   assert.doesNotMatch(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ''), /<script(?![^>]*\bsrc=)[^>]*>|\sstyle="/);
 });
+test('llms.txt con la dirección pública', () => { assert.match(llms('https://midea.example'), /^# Midea Diseño Creativo[\s\S]*https:\/\/midea\.example\//); });

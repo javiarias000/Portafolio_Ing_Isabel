@@ -2,7 +2,7 @@
 FROM node:20-alpine AS build
 WORKDIR /app
 # EasyPanel pasa los build args definidos en la app; ambos son opcionales.
-ARG SITE_URL=""
+ARG SITE_URL="https://midea.javlabsautomatic.com"
 ARG META_PIXEL_ID=""
 ENV SITE_URL=$SITE_URL META_PIXEL_ID=$META_PIXEL_ID
 COPY package*.json ./
