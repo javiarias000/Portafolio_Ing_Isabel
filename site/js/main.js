@@ -1,11 +1,15 @@
 import { waLink } from './wa.js';
 import { initTimeline } from './timeline.js';
+import { initCookies, ocultarTexto } from './cookies.js';
+
+const medicion = initCookies();
 
 // Enlaces de WhatsApp: el href estático sirve sin JS; aquí se refuerza y se mide.
 document.querySelectorAll('a[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="https://wa.me/"]'); if (!a) return;
   if (window.fbq) window.fbq('trackCustom', 'ClickWhatsApp');
+  medicion.evento('whatsapp_click', { link_location: a.closest('section[id],header[id],footer,.wabar')?.id || 'pie' });
 }, { passive: true });
 
 // Entrada escalonada (una vez, solo transform/opacity)
@@ -25,6 +29,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 // Cosa viva: nombre grabado en la cajita
 const inp = document.getElementById('engrave-in'), out = document.getElementById('engrave-out'), ewa = document.getElementById('engrave-wa');
 if (inp && out) {
+  if (ewa) ocultarTexto(ewa);
   inp.addEventListener('input', () => {
     const v = inp.value.trim().slice(0, 18) || 'Jorge H.';
     out.textContent = v;
@@ -42,6 +47,7 @@ coupon?.addEventListener('submit', e => {
   const msg = `Hola Midea, ${yo ? 'soy ' + yo + ' y ' : ''}me interesa: ${f.get('que')}.${texto ? ' Texto o nombre para grabar: ' + texto + '.' : ''}`;
   window.open(waLink(msg), '_blank', 'noopener');
   if (window.fbq) window.fbq('trackCustom', 'ClickWhatsApp');
+  medicion.evento('whatsapp_click', { link_location: 'pedido-rapido' });
 });
 
 // Lightbox accesible (<dialog>)

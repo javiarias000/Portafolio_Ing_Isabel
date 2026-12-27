@@ -13,10 +13,12 @@ export function picture(m, id, alt, sizes, cls = '', mode = '') {
   return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${esc(sz)}"><source type="image/webp" srcset="${set('webp')}" sizes="${esc(sz)}"><img${cls ? ` class="${cls}"` : ''} src="/assets/img/${id}-${big}.jpg" srcset="${set('jpg')}" sizes="${esc(sz)}" alt="${esc(alt)}" width="${e.width}" height="${e.height}" ${attrs}></picture>`;
 }
 
-export function render(tpl, manifest, siteUrl = '', assets = { css: '/assets/css/site.css', js: '/assets/js/main.js', flag: '/assets/js/flag.js' }) {
+export function render(tpl, manifest, siteUrl = '', assets = { css: '/assets/css/site.css', js: '/assets/js/main.js', flag: '/assets/js/flag.js' }, gaId = '') {
   let html = tpl.replace(/%%CSS%%/g, assets.css).replace(/%%JS%%/g, assets.js).replace(/%%FLAG%%/g, assets.flag).replace(/\{\{pic ([^|}]+)\|([^|}]*)\|([^|}]*)\|([^|}]*)(?:\|([^}]*))?\}\}/g, (_, id, alt, sizes, cls, mode) => picture(manifest, id.trim(), alt, sizes, cls, (mode || '').trim()));
   html = siteUrl ? html.replace(/<!--\/?site-url-->/g, '') : html.replace(/<!--site-url-->[\s\S]*?<!--\/site-url-->/g, '');
   html = html.replaceAll('%%SITE_URL%%', siteUrl);
+  // Sin un ID de Google Analytics válido no se publica ni la etiqueta ni el aviso de cookies.
+  html = /^G-[A-Z0-9]{4,15}$/.test(gaId) ? html.replace(/<!--\/?ga-->/g, '').replaceAll('%%GA_ID%%', gaId) : html.replace(/<!--ga-->[\s\S]*?<!--\/ga-->\n?/g, '');
   if (!siteUrl) html = html.replace(/"image":"\/assets\/img\/og-1200x630.jpg",?\s*/, '').replace(/,"url":"\/"/, '');
   return html;
 }
@@ -59,7 +61,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const cssR = await esbuild.build({ ...common, entryPoints: [path.join(ROOT, 'site/css/site.css')], outdir: path.join(pub, 'assets/css'), external: ['*.woff2'] });
   const jsR = await esbuild.build({ ...common, entryPoints: [path.join(ROOT, 'site/js/main.js')], outdir: path.join(pub, 'assets/js'), format: 'esm' });
   const flagR = await esbuild.build({ ...common, entryPoints: [path.join(ROOT, 'site/js/flag.js')], outdir: path.join(pub, 'assets/js'), format: 'iife' });
-  const html = render(fs.readFileSync(path.join(ROOT, 'site/index.html'), 'utf8'), manifest, siteUrl, { css: rel(cssR), js: rel(jsR), flag: rel(flagR) });
+  const html = render(fs.readFileSync(path.join(ROOT, 'site/index.html'), 'utf8'), manifest, siteUrl, { css: rel(cssR), js: rel(jsR), flag: rel(flagR) }, process.env.GA_ID || '');
   fs.writeFileSync(path.join(pub, 'index.html'), html);
   fs.mkdirSync(path.join(pub, 'data'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'data/timeline.json'), path.join(pub, 'data/timeline.json'));

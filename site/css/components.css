@@ -174,6 +174,18 @@
 .wabar .btn{width:100%}
 @media (min-width:900px){.wabar{display:none}}
 
+/* aviso de cookies: ficha de papel; en movil queda encima de la barra de WhatsApp */
+.cookies{position:fixed;z-index:55;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-height:calc(100dvh - 96px);overflow:auto;padding:18px 18px 20px;background-color:var(--paper);background-image:var(--grain);color:var(--ink);box-shadow:var(--shadow-lift);font-size:var(--step-small);line-height:1.45}
+.cookies[hidden],.foot__btn[hidden]{display:none!important}
+.wabar.is-on~.cookies{bottom:calc(84px + env(safe-area-inset-bottom))}
+.cookies__title{font-size:1.25rem;letter-spacing:-.01em;margin-bottom:6px}
+.cookies__more summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.cookies__more ul{display:grid;gap:8px;margin-bottom:14px;padding-left:1.1em;list-style:disc}
+.cookies__btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cookies .btn{padding:0 12px}
+.foot__btn{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.08em}
+@media (min-width:900px){.cookies,.wabar.is-on~.cookies{left:auto;right:24px;bottom:16px;width:min(860px,100vw - 48px);display:grid;grid-template-columns:1fr auto;column-gap:32px;padding:14px 20px 10px 24px}.cookies>*{grid-column:1}.cookies__more summary{min-height:36px}.cookies__btns{grid-column:2;grid-row:1/span 3;grid-template-columns:repeat(2,132px);align-self:center}}
+
 /* movimiento: entrada escalonada una vez, solo transform/opacity */
 .js [data-reveal]{opacity:0;transform:translateY(16px)}
 .js [data-reveal].is-in{opacity:1;transform:none;transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out);transition-delay:var(--d,0ms)}

@@ -1,10 +1,12 @@
 # ---- Etapa 1: build de imagenes (necesita assets/src, data y scripts) ----
 FROM node:20-alpine AS build
 WORKDIR /app
-# EasyPanel pasa los build args definidos en la app; ambos son opcionales.
+# EasyPanel pasa los build args definidos en la app; todos son opcionales.
 ARG SITE_URL="https://midea.javlabsautomatic.com"
 ARG META_PIXEL_ID=""
-ENV SITE_URL=$SITE_URL META_PIXEL_ID=$META_PIXEL_ID
+# ID publico de Google Analytics (no es secreto). Vacio = sin medicion ni aviso de cookies.
+ARG GA_ID="G-QJDWTDLX6D"
+ENV SITE_URL=$SITE_URL META_PIXEL_ID=$META_PIXEL_ID GA_ID=$GA_ID
 COPY package*.json ./
 RUN npm ci
 COPY . .

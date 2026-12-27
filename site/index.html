@@ -7,6 +7,7 @@
 <meta name="description" content="Regalos personalizados en madera MDF con grabado láser en Ambato: cajitas sorpresa, mini nacimientos, retratos y detalles con tu nombre. Pide por WhatsApp.">
 <meta name="theme-color" content="#D66A2B">
 <meta name="color-scheme" content="light">
+<!--ga--><meta name="ga-id" content="%%GA_ID%%"><!--/ga-->
 <!--site-url--><link rel="canonical" href="%%SITE_URL%%/">
 <meta property="og:url" content="%%SITE_URL%%/"><!--/site-url-->
 <meta property="og:type" content="website">
@@ -231,13 +232,28 @@
   <div class="wrap">
     <p class="foot__name" aria-hidden="true">Midea</p>
     <nav class="foot__links" aria-label="Pie">
-      <a href="#navidad">Navidad</a><a href="#catalogo">Catálogo</a><a href="#pedir">Cómo pedir</a><a href="#bitacora">Bitácora</a><a href="#portafolio">Portafolio</a><a href="#contacto">Contacto</a>
+      <a href="#navidad">Navidad</a><a href="#catalogo">Catálogo</a><a href="#pedir">Cómo pedir</a><a href="#bitacora">Bitácora</a><a href="#portafolio">Portafolio</a><a href="#contacto">Contacto</a><!--ga--><button class="foot__btn" id="cookies-abrir" type="button" hidden>Cookies</button><!--/ga-->
     </nav>
     <p>&copy; 2026 Villena Cárdenas María Isabel. Midea Diseño Creativo, Ambato, Ecuador.</p>
   </div>
 </footer>
 
 <div class="wabar" id="wabar"><a class="btn btn--orange btn--go" data-wa="Hola Midea, quiero pedir un regalo en madera." href="https://wa.me/593987738663?text=Hola%20Midea%2C%20quiero%20pedir%20un%20regalo%20en%20madera.">Pedir por WhatsApp</a></div>
+
+<!--ga--><section class="cookies" id="cookies" aria-labelledby="t-cookies" hidden>
+  <h2 class="cookies__title" id="t-cookies">¿Podemos contar tu visita?</h2>
+  <p>Usamos Google Analytics para saber cuántas personas entran y qué les interesa. Solo se activa si aceptas.</p>
+  <details class="cookies__more">
+    <summary>Qué se guarda</summary>
+    <ul>
+      <li>Lo que ves en esta página, tus clics en WhatsApp, tu tipo de dispositivo y tu ciudad aproximada.</li>
+      <li>No guardamos ahí tu nombre, tu teléfono ni lo que escribes para grabar.</li>
+      <li>Google recibe estos datos y puede guardarlos fuera de Ecuador.</li>
+      <li>Tu decisión dura 6 meses. Puedes cambiarla en «Cookies», al final de la página.</li>
+    </ul>
+  </details>
+  <div class="cookies__btns"><button class="btn btn--sm" id="cookies-no" type="button">No, gracias</button><button class="btn btn--sm" id="cookies-si" type="button">Aceptar</button></div>
+</section><!--/ga-->
 
 <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
   <form method="dialog"><button class="lightbox__close" aria-label="Cerrar">Cerrar</button></form>

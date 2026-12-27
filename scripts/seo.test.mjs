@@ -37,3 +37,8 @@ test('el HTML no usa estilos ni scripts en línea (compatible con CSP script-src
   assert.doesNotMatch(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ''), /<script(?![^>]*\bsrc=)[^>]*>|\sstyle="/);
 });
 test('llms.txt con la dirección pública', () => { assert.match(llms('https://midea.example'), /^# Midea Diseño Creativo[\s\S]*https:\/\/midea\.example\//); });
+test('medición: con ID válido salen la etiqueta y el aviso; sin ID, ninguno', () => {
+  const con = render(tpl, manifest, 'https://midea.example', undefined, 'G-PRUEBA123');
+  assert.match(con, /<meta name="ga-id" content="G-PRUEBA123">/); assert.match(con, /id="cookies"[^>]* hidden>/); assert.doesNotMatch(con, /%%GA_ID%%|<!--\/?ga-->/);
+  assert.doesNotMatch(html, /ga-id|id="cookies|%%GA_ID%%|<!--\/?ga-->/);
+});

@@ -7,7 +7,7 @@ Sitio estático (nginx) construido con Docker. No hay base de datos ni secretos 
 - **Etapa build** (`node:20-alpine`): `npm ci` + `npm run build` (genera `public/assets/img` a partir de `assets/src/fb`, `data/posts.json` y `scripts/`).
 - **Etapa final** (`nginx:1.27-alpine`): solo `public/`, `nginx.conf` y `nginx-security.conf`. Puerto **80**.
 - `.dockerignore` **no** excluye `assets/src/`, `data/` ni `scripts/` (~16 MB) porque el build de imágenes los necesita; solo viven en la etapa build y no llegan a la imagen final. Sí excluye `.git`, `docs`, `portafolio`, `node_modules` y `public/assets/img` (se regenera).
-- `/healthz` responde `ok`; `/assets/` con cache de 1 año `immutable`; HTML con `no-cache`; CSP solo `'self'` + `connect.facebook.net` (script) y `www.facebook.com` (connect).
+- `/healthz` responde `ok`; `/assets/` con cache de 1 año `immutable`; HTML con `no-cache`; CSP solo `'self'` + `connect.facebook.net` y `www.googletagmanager.com` (script), `www.facebook.com` y Google Analytics (connect). Analytics se carga solo si la persona acepta el aviso de cookies (`site/js/cookies.js`).
 - Importante: como `/assets/` es `immutable`, los archivos generados deben llevar hash en el nombre (o cambiar de nombre cuando cambian). Si no, los visitantes verían imágenes viejas hasta 1 año.
 
 ## Pasos en EasyPanel
@@ -16,7 +16,7 @@ Sitio estático (nginx) construido con Docker. No hay base de datos ni secretos 
 2. Proyecto -> **+ Service -> App**. Nombre p. ej. `midea-web`.
 3. **Source -> Github**: repo `javiarias000/Portafolio_Ing_Isabel`, rama `main`, Build Path `/`.
 4. **Build -> Dockerfile**, archivo `Dockerfile` (raíz).
-5. **Build args** (opcionales, no son secretos): `SITE_URL` (p. ej. `https://midea.ejemplo.com`) y `META_PIXEL_ID` (solo si el cliente lo aporta). Dejar en blanco si no aplican; el Dockerfile tiene valores por defecto vacíos.
+5. **Build args** (opcionales, no son secretos): `SITE_URL` (p. ej. `https://midea.ejemplo.com`) y `META_PIXEL_ID` (solo si el cliente lo aporta). Dejar en blanco si no aplican. `GA_ID` es el ID público de Google Analytics y ya viene en el Dockerfile: vacío quita la medición y el aviso de cookies.
 6. **Domains**: añade el dominio (destino HTTP, puerto **80**) y activa HTTPS (Let's Encrypt). Sin dominio propio, usa el `*.easypanel.host` que crea EasyPanel. Con dominio propio: registro DNS **A** hacia la IP del VPS.
 7. Healthcheck (si el panel lo ofrece): ruta `/healthz`.
 8. **Deploy** y revisa Deployments / logs.
