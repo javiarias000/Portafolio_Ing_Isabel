@@ -6,7 +6,9 @@ ARG SITE_URL="https://midea.javlabsautomatic.com"
 ARG META_PIXEL_ID=""
 # ID publico de Google Analytics (no es secreto). Vacio = sin medicion ni aviso de cookies.
 ARG GA_ID="G-QJDWTDLX6D"
-ENV SITE_URL=$SITE_URL META_PIXEL_ID=$META_PIXEL_ID GA_ID=$GA_ID
+# Portada de temporada. Vacio = la elige por fecha (ver scripts/temporada.mjs).
+ARG TEMPORADA=""
+ENV TEMPORADA=$TEMPORADA SITE_URL=$SITE_URL META_PIXEL_ID=$META_PIXEL_ID GA_ID=$GA_ID
 COPY package*.json ./
 RUN npm ci
 COPY . .

@@ -16,10 +16,17 @@ Landing de una página para **Midea Diseño Creativo** (Ambato, Ecuador): regalo
 ```bash
 npm ci
 npm run build        # timeline + imágenes + sitio -> public/
-npm test             # 17 pruebas
+npm test             # pruebas
 npm run serve        # http://localhost:8080
 npm run e2e | a11y | break-ui | lighthouse   # verificaciones (necesitan Chrome)
 ```
+
+## Portada de temporada
+
+El build elige la portada por la fecha de Ecuador: Navidad (1 nov a 25 dic), San Valentín (26 dic a 14 feb) y "todo el año" el resto. La página es estática, así que el cambio se ve al volver a desplegar.
+
+- Para forzar una: `TEMPORADA=navidad npm run build` (o el build arg `TEMPORADA` en EasyPanel). Valores: `navidad`, `san-valentin`, `todo-el-ano`.
+- Los textos de cada temporada están en `site/index.html`, entre `<!--t:san-valentin-->` y `<!--/t-->`. Las fechas y la foto, en `scripts/temporada.mjs`.
 
 ## Actualizar las publicaciones de Facebook
 

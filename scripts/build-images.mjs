@@ -6,6 +6,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'assets/src'), OUT = path.join(ROOT, 'public/assets/img');
 const FORMATS = { avif: { avif: { quality: 50, effort: 4 } }, webp: { webp: { quality: 75 } }, jpg: { jpeg: { quality: 80, mozjpeg: true } } };
 import { widthsFor, FB_TARGETS, SITE_TARGETS } from './lib.mjs';
+import { temporada, FOTO } from './temporada.mjs';
 export { widthsFor };
 
 async function encode(pipeline, out, fmt) {
@@ -45,7 +46,7 @@ export async function buildImages(srcDir = SRC, outDir = OUT, { force = false } 
 
 async function buildOg(srcDir, outDir) {
   const W = 1200, H = 630;
-  const ad = await sharp(path.join(srcDir, 'hero-navidad.jpg')).resize({ height: H }).toBuffer();
+  const ad = await sharp(path.join(srcDir, FOTO[temporada()])).resize({ height: H }).toBuffer();
   const adMeta = await sharp(ad).metadata();
   const logo = await sharp(path.join(srcDir, 'fb', fbFile('25417f3a'))).resize({ width: 440 }).toBuffer();
   const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W - adMeta.width}" height="${H}"><rect width="100%" height="100%" fill="#D66A2B"/><rect x="48" y="90" width="${W - adMeta.width - 96}" height="${H - 180}" fill="#F4E9D8"/></svg>`);

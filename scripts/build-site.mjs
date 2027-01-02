@@ -1,6 +1,7 @@
 // site/index.html -> public/index.html (macros {{pic}}, SITE_URL) + robots.txt + sitemap.xml + data/timeline.json
-// Uso: SITE_URL=https://midea.example node scripts/build-site.mjs   (SITE_URL opcional)
+// Uso: SITE_URL=https://midea.example node scripts/build-site.mjs   (SITE_URL opcional; TEMPORADA fuerza la portada, ver temporada.mjs)
 import fs from 'node:fs'; import * as esbuild from 'esbuild'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { temporada, soloTemporada, anio, ALT_OG } from './temporada.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -13,8 +14,8 @@ export function picture(m, id, alt, sizes, cls = '', mode = '') {
   return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${esc(sz)}"><source type="image/webp" srcset="${set('webp')}" sizes="${esc(sz)}"><img${cls ? ` class="${cls}"` : ''} src="/assets/img/${id}-${big}.jpg" srcset="${set('jpg')}" sizes="${esc(sz)}" alt="${esc(alt)}" width="${e.width}" height="${e.height}" ${attrs}></picture>`;
 }
 
-export function render(tpl, manifest, siteUrl = '', assets = { css: '/assets/css/site.css', js: '/assets/js/main.js', flag: '/assets/js/flag.js' }, gaId = '') {
-  let html = tpl.replace(/%%CSS%%/g, assets.css).replace(/%%JS%%/g, assets.js).replace(/%%FLAG%%/g, assets.flag).replace(/\{\{pic ([^|}]+)\|([^|}]*)\|([^|}]*)\|([^|}]*)(?:\|([^}]*))?\}\}/g, (_, id, alt, sizes, cls, mode) => picture(manifest, id.trim(), alt, sizes, cls, (mode || '').trim()));
+export function render(tpl, manifest, siteUrl = '', assets = { css: '/assets/css/site.css', js: '/assets/js/main.js', flag: '/assets/js/flag.js' }, gaId = '', activa = temporada()) {
+  let html = soloTemporada(tpl, activa).replaceAll('%%ANIO%%', anio()).replaceAll('%%ALT_OG%%', ALT_OG[activa]).replace(/%%CSS%%/g, assets.css).replace(/%%JS%%/g, assets.js).replace(/%%FLAG%%/g, assets.flag).replace(/\{\{pic ([^|}]+)\|([^|}]*)\|([^|}]*)\|([^|}]*)(?:\|([^}]*))?\}\}/g, (_, id, alt, sizes, cls, mode) => picture(manifest, id.trim(), alt, sizes, cls, (mode || '').trim()));
   html = siteUrl ? html.replace(/<!--\/?site-url-->/g, '') : html.replace(/<!--site-url-->[\s\S]*?<!--\/site-url-->/g, '');
   html = html.replaceAll('%%SITE_URL%%', siteUrl);
   // Sin un ID de Google Analytics válido no se publica ni la etiqueta ni el aviso de cookies.
@@ -32,6 +33,7 @@ export function llms(siteUrl) {
 ## Qué hace
 - Mini nacimientos en cajitas sorpresa, personalizados con nombres
 - Retratos en madera grabada
+- Cajas en forma de corazón con rosas y chocolates, con mensaje en la tapa
 - Cajas de regalo: corbata, para vino con mensaje y cajas "Papá" para botella
 - Renos de MDF, tarjetas grabadas, cubos de fotos, portallaves y marcos
 - Regalos corporativos y familiares, y piezas diseñadas a pedido
@@ -72,5 +74,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const lt = path.join(pub, 'llms.txt');
   if (siteUrl) fs.writeFileSync(lt, llms(siteUrl));
   else if (fs.existsSync(lt)) fs.rmSync(lt);
-  console.log(`site: public/index.html (${(html.length / 1024).toFixed(0)} KB)${siteUrl ? ' SITE_URL=' + siteUrl : ' sin SITE_URL (canonical/sitemap omitidos)'}`);
+  console.log(`site: public/index.html (${(html.length / 1024).toFixed(0)} KB) temporada=${temporada()}${siteUrl ? ' SITE_URL=' + siteUrl : ' sin SITE_URL (canonical/sitemap omitidos)'}`);
 }

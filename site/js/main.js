@@ -33,7 +33,7 @@ if (inp && out) {
   inp.addEventListener('input', () => {
     const v = inp.value.trim().slice(0, 18) || 'Jorge H.';
     out.textContent = v;
-    ewa.href = waLink(`Hola Midea, quiero una cajita de Navidad con el nombre: ${v}`);
+    ewa.href = waLink(ewa.dataset.waEngrave + v);
   });
   inp.form.addEventListener('submit', e => e.preventDefault());
 }

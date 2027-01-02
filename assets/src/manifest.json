@@ -33,6 +33,32 @@
   }
  },
  {
+  "id": "hero-corazon",
+  "file": "fb/122102832854693206-0.jpg",
+  "title": "Caja corazón abierta",
+  "category": "campana",
+  "alt": "Caja negra en forma de corazón, abierta, con rosas rojas a un lado y chocolates dorados al otro",
+  "crop": {
+   "left": 0,
+   "top": 325,
+   "width": 720,
+   "height": 460
+  }
+ },
+ {
+  "id": "caja-corazon-tapa",
+  "file": "fb/122102832854693206-0.jpg",
+  "title": "Caja corazón con mensaje en la tapa",
+  "category": "campana",
+  "alt": "Tapa de una caja corazón con la frase Me perdonas mi niña hermosa en letras doradas, sobre rosas rojas y chocolates",
+  "crop": {
+   "left": 0,
+   "top": 30,
+   "width": 466,
+   "height": 790
+  }
+ },
+ {
   "id": "pf-aula",
   "file": "pf/aula-musica.jpg",
   "title": "Aula para una academia de música",

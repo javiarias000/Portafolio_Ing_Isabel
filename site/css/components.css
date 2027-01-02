@@ -1,5 +1,5 @@
 /* botones: un solo estilo de corte recto; flecha dibujada por mascara; presion 0.97 */
-:root{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root{--corazon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21 3 12a5.5 5.5 0 0 1 9-6 5.5 5.5 0 0 1 9 6z'/%3E%3C/svg%3E");--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-weight:600;font-size:1.0625rem;text-decoration:none;border:0;border-radius:0;background:var(--ink);color:var(--kraft);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 10px 18px -10px rgba(0,0,0,.5);transition:transform 160ms var(--ease-out),background-color 160ms ease,box-shadow 160ms var(--ease-out);text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .btn--sm{min-height:44px;padding:0 20px;font-size:1rem}
 .btn--gold{background:var(--gold);color:var(--ink)}
@@ -33,6 +33,8 @@
 .box__win{position:relative;aspect-ratio:var(--ar);overflow:hidden;perspective:1100px;background:#2a1408}
 .box__win picture{position:absolute;inset:0}
 .hero__img{position:absolute;width:var(--iw);max-width:none;left:var(--il);top:var(--it);height:auto}
+/* foto que llena la ventana de la caja (sin las medidas de recorte del arte de Navidad) */
+.hero__img--llena{inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
 .box__win::after{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 14px 26px -6px rgba(0,0,0,.6),inset 0 -10px 20px -8px rgba(0,0,0,.3);pointer-events:none}
 .box__flap{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;background-color:var(--kraft-2);background-image:var(--grain),var(--fibre);box-shadow:inset 0 -26px 34px -22px rgba(70,35,10,.5);backface-visibility:hidden}
 .box__flap--l{left:0;transform-origin:left center;border-right:2px solid rgba(90,58,30,.35);animation:flap-l 420ms 160ms var(--ease-out) forwards}
@@ -48,17 +50,21 @@
 .tag__logo{width:min(180px,100%);mix-blend-mode:multiply}
 .tag__note{font-size:var(--step-small);line-height:1.35}
 
+/* en movil la etiqueta se achica para no tapar las rosas */
+@media (max-width:899px){.box--corazon{--ar:1.1;margin-bottom:84px}.box--corazon .label{width:166px;bottom:-78px}.box--corazon .tag{padding:32px 16px 14px;gap:8px}}
+
 /* navidad: cielo guinda con estrellas troqueladas, vitrina de madera y grabado */
 .noel__text{display:grid;gap:24px;justify-items:start}
 .noel h2{color:var(--kraft);text-shadow:0 2px 0 rgba(0,0,0,.28)}
 .bens{display:grid;gap:12px;font-size:var(--step-lead);line-height:1.25}
 .bens li{padding-left:34px;position:relative}
 .bens li::before{content:"";position:absolute;left:0;top:.35em;width:20px;height:20px;background:var(--gold);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 98%,50% 76%,20% 98%,30% 60%,0 38%,38% 36%)}
+.bens--corazon li::before{clip-path:none;-webkit-mask:var(--corazon) center/contain no-repeat;mask:var(--corazon) center/contain no-repeat}
 .noel__facts{font-weight:600}
 .noel__pics{display:grid;gap:24px;grid-template-columns:1fr}
 @media (min-width:600px){.noel__pics{grid-template-columns:1fr 1fr;align-items:start}}
 .noel__pic{width:100%;height:auto;aspect-ratio:330/560;object-fit:cover;box-shadow:0 0 0 8px var(--kraft-2),0 26px 40px -18px rgba(0,0,0,.7)}
-@media (max-width:599px){.noel__pic{aspect-ratio:4/3;object-position:center 40%}}
+@media (max-width:599px){.noel__pic{aspect-ratio:4/3;object-position:center 40%}.noel__pic--tapa{object-position:center 10%}}
 .engrave{background-color:var(--kraft);background-image:var(--grain),var(--fibre);color:var(--ink);padding:20px;display:grid;gap:14px;box-shadow:var(--shadow-lift);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
 .engrave__title{font-weight:600;line-height:1.25}
 .engrave__box{position:relative;background-color:#D2A96F;background-image:var(--veta),linear-gradient(180deg,rgba(255,238,200,.4),rgba(120,70,20,.22));color:var(--burn);aspect-ratio:1/1;display:grid;place-content:center;text-align:center;gap:4px;padding:22px;font-family:var(--font-display);font-weight:700;overflow:hidden;box-shadow:inset 0 3px 14px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.3)}
